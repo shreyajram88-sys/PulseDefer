@@ -1,0 +1,859 @@
+{
+ "split": "ds2",
+ "commit": "8fa4aeacc8896698fa413c795849adcc6bfb94c5",
+ "patients": 22,
+ "detector": {
+  "sensitivity": 0.9995,
+  "precision": 0.9975,
+  "missed": {
+   "N": 15,
+   "S": 3,
+   "V": 8
+  },
+  "missed_marked_unreadable": {
+   "N": 4,
+   "S": 0,
+   "V": 0
+  }
+ },
+ "unreadable_time": 0.0021,
+ "network": {
+  "macro_f1": 0.7234,
+  "macro_f1_ci": [
+   0.6656,
+   0.7877
+  ],
+  "classes": {
+   "N": {
+    "beats": 44158,
+    "patients": 22,
+    "sensitivity": 0.9499,
+    "sensitivity_ci": [
+     0.9059,
+     0.9828
+    ],
+    "precision": 0.9664,
+    "precision_ci": [
+     0.9097,
+     0.9978
+    ],
+    "f1": 0.9581,
+    "f1_ci": [
+     0.9212,
+     0.9838
+    ],
+    "patient_mean_sensitivity": 0.9496,
+    "pr_auc": 0.984
+   },
+   "S": {
+    "beats": 1835,
+    "patients": 16,
+    "sensitivity": 0.346,
+    "sensitivity_ci": [
+     0.2343,
+     0.8598
+    ],
+    "precision": 0.2246,
+    "precision_ci": [
+     0.0589,
+     0.4978
+    ],
+    "f1": 0.2724,
+    "f1_ci": [
+     0.1097,
+     0.4428
+    ],
+    "patient_mean_sensitivity": 0.6589,
+    "pr_auc": 0.1535
+   },
+   "V": {
+    "beats": 3603,
+    "patients": 16,
+    "sensitivity": 0.9217,
+    "sensitivity_ci": [
+     0.7974,
+     0.988
+    ],
+    "precision": 0.9584,
+    "precision_ci": [
+     0.8752,
+     0.9857
+    ],
+    "f1": 0.9397,
+    "f1_ci": [
+     0.8577,
+     0.9791
+    ],
+    "patient_mean_sensitivity": 0.9272,
+    "pr_auc": 0.9694
+   }
+  },
+  "fusion": {
+   "beats": 386,
+   "called_v": 0.4508
+  },
+  "s_sensitivity": {
+   "in_run": 0.0921,
+   "other": 0.8229
+  },
+  "v_detail": {
+   "called_S": 0.0078,
+   "called_N": 0.0684,
+   "patients_10plus": 10,
+   "patients_below_half": 0
+  },
+  "gain_over_baseline_ci": [
+   -0.0267,
+   0.0877
+  ]
+ },
+ "baseline": {
+  "macro_f1": 0.6851,
+  "macro_f1_ci": [
+   0.6239,
+   0.7803
+  ],
+  "classes": {
+   "N": {
+    "beats": 44158,
+    "patients": 22,
+    "sensitivity": 0.9681,
+    "sensitivity_ci": [
+     0.9419,
+     0.9883
+    ],
+    "precision": 0.9593,
+    "precision_ci": [
+     0.8938,
+     0.996
+    ],
+    "f1": 0.9637,
+    "f1_ci": [
+     0.9261,
+     0.9871
+    ],
+    "patient_mean_sensitivity": 0.9696,
+    "pr_auc": 0.9714
+   },
+   "S": {
+    "beats": 1835,
+    "patients": 16,
+    "sensitivity": 0.1809,
+    "sensitivity_ci": [
+     0.0544,
+     0.7453
+    ],
+    "precision": 0.1918,
+    "precision_ci": [
+     0.065,
+     0.4034
+    ],
+    "f1": 0.1862,
+    "f1_ci": [
+     0.073,
+     0.4431
+    ],
+    "patient_mean_sensitivity": 0.539,
+    "pr_auc": 0.0889
+   },
+   "V": {
+    "beats": 3603,
+    "patients": 16,
+    "sensitivity": 0.8798,
+    "sensitivity_ci": [
+     0.7323,
+     0.9689
+    ],
+    "precision": 0.9326,
+    "precision_ci": [
+     0.804,
+     0.9782
+    ],
+    "f1": 0.9055,
+    "f1_ci": [
+     0.7913,
+     0.9598
+    ],
+    "patient_mean_sensitivity": 0.8712,
+    "pr_auc": 0.9419
+   }
+  },
+  "fusion": {
+   "beats": 386,
+   "called_v": 0.329
+  },
+  "s_sensitivity": {
+   "in_run": 0.0318,
+   "other": 0.4608
+  }
+ },
+ "policy": {
+  "in_use": {
+   "deferred": {
+    "value": 0.2302,
+    "ci": [
+     0.1549,
+     0.3094
+    ]
+   },
+   "silent_all": {
+    "value": 0.0177,
+    "ci": [
+     0.0009,
+     0.0489
+    ]
+   },
+   "silent_N": {
+    "value": 0.0014,
+    "ci": [
+     0.0002,
+     0.0036
+    ]
+   },
+   "silent_S": {
+    "value": 0.3886,
+    "ci": [
+     0.0049,
+     0.4867
+    ]
+   },
+   "silent_V": {
+    "value": 0.0283,
+    "ci": [
+     0.0012,
+     0.0868
+    ]
+   }
+  },
+  "without_gate": {
+   "deferred": {
+    "value": 0.2297,
+    "ci": [
+     0.1545,
+     0.3087
+    ]
+   },
+   "silent_all": {
+    "value": 0.0178,
+    "ci": [
+     0.001,
+     0.049
+    ]
+   },
+   "silent_N": {
+    "value": 0.0015,
+    "ci": [
+     0.0002,
+     0.0037
+    ]
+   },
+   "silent_S": {
+    "value": 0.3886,
+    "ci": [
+     0.0049,
+     0.4867
+    ]
+   },
+   "silent_V": {
+    "value": 0.0283,
+    "ci": [
+     0.0012,
+     0.0868
+    ]
+   }
+  },
+  "without_120_bpm_rule": {
+   "deferred": {
+    "value": 0.229,
+    "ci": [
+     0.1544,
+     0.3074
+    ]
+   },
+   "silent_all": {
+    "value": 0.0177,
+    "ci": [
+     0.0009,
+     0.0489
+    ]
+   },
+   "silent_N": {
+    "value": 0.0014,
+    "ci": [
+     0.0002,
+     0.0036
+    ]
+   },
+   "silent_S": {
+    "value": 0.3886,
+    "ci": [
+     0.0049,
+     0.4867
+    ]
+   },
+   "silent_V": {
+    "value": 0.0283,
+    "ci": [
+     0.0012,
+     0.0868
+    ]
+   }
+  },
+  "no_deferral": {
+   "deferred": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "silent_all": {
+    "value": 0.0745,
+    "ci": [
+     0.0299,
+     0.1335
+    ]
+   },
+   "silent_N": {
+    "value": 0.0501,
+    "ci": [
+     0.0172,
+     0.0941
+    ]
+   },
+   "silent_S": {
+    "value": 0.654,
+    "ci": [
+     0.1402,
+     0.7657
+    ]
+   },
+   "silent_V": {
+    "value": 0.0783,
+    "ci": [
+     0.012,
+     0.2026
+    ]
+   }
+  }
+ },
+ "false_SV_alarms": 0,
+ "by_patient": {
+  "mitdb-100": {
+   "deferred": 0.041,
+   "S": {
+    "detected": 33,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 33,
+     "V": 0
+    },
+    "recall_of_detected": 1.0,
+    "deferred": 0.4242,
+    "automated_wrong": 0
+   },
+   "V": {
+    "detected": 1,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 0,
+     "V": 1
+    },
+    "recall_of_detected": 1.0,
+    "deferred": 0.0,
+    "automated_wrong": 0
+   },
+   "beats": 2267,
+   "silent_errors": 0,
+   "unreadable_time": 0.0
+  },
+  "mitdb-103": {
+   "deferred": 0.0303,
+   "S": {
+    "detected": 2,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 2,
+     "V": 0
+    },
+    "recall_of_detected": 1.0,
+    "deferred": 1.0,
+    "automated_wrong": 0
+   },
+   "beats": 2080,
+   "silent_errors": 0,
+   "unreadable_time": 0.0
+  },
+  "mitdb-105": {
+   "deferred": 0.1502,
+   "V": {
+    "detected": 41,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 3,
+     "S": 0,
+     "V": 38
+    },
+    "recall_of_detected": 0.9268,
+    "deferred": 1.0,
+    "automated_wrong": 0
+   },
+   "beats": 2562,
+   "silent_errors": 6,
+   "unreadable_time": 0.026
+  },
+  "mitdb-111": {
+   "deferred": 0.154,
+   "V": {
+    "detected": 1,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 0,
+     "V": 1
+    },
+    "recall_of_detected": 1.0,
+    "deferred": 0.0,
+    "automated_wrong": 0
+   },
+   "beats": 2120,
+   "silent_errors": 1,
+   "unreadable_time": 0.0
+  },
+  "mitdb-113": {
+   "deferred": 0.176,
+   "S": {
+    "detected": 6,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 6,
+     "V": 0
+    },
+    "recall_of_detected": 1.0,
+    "deferred": 1.0,
+    "automated_wrong": 0
+   },
+   "beats": 1790,
+   "silent_errors": 0,
+   "unreadable_time": 0.0
+  },
+  "mitdb-117": {
+   "deferred": 0.0046,
+   "S": {
+    "detected": 1,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 1,
+     "V": 0
+    },
+    "recall_of_detected": 1.0,
+    "deferred": 1.0,
+    "automated_wrong": 0
+   },
+   "beats": 1531,
+   "silent_errors": 0,
+   "unreadable_time": 0.0
+  },
+  "mitdb-121": {
+   "deferred": 0.0452,
+   "S": {
+    "detected": 1,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 1,
+     "V": 0
+    },
+    "recall_of_detected": 1.0,
+    "deferred": 0.0,
+    "automated_wrong": 0
+   },
+   "V": {
+    "detected": 1,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 0,
+     "V": 1
+    },
+    "recall_of_detected": 1.0,
+    "deferred": 1.0,
+    "automated_wrong": 0
+   },
+   "beats": 1859,
+   "silent_errors": 1,
+   "unreadable_time": 0.0
+  },
+  "mitdb-123": {
+   "deferred": 0.0654,
+   "V": {
+    "detected": 3,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 0,
+     "V": 3
+    },
+    "recall_of_detected": 1.0,
+    "deferred": 0.0,
+    "automated_wrong": 0
+   },
+   "beats": 1514,
+   "silent_errors": 0,
+   "unreadable_time": 0.0
+  },
+  "mitdb-200": {
+   "deferred": 0.3374,
+   "S": {
+    "detected": 30,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 11,
+     "S": 19,
+     "V": 0
+    },
+    "recall_of_detected": 0.6333,
+    "deferred": 1.0,
+    "automated_wrong": 0
+   },
+   "V": {
+    "detected": 824,
+    "missed_by_detector": 2,
+    "called": {
+     "N": 24,
+     "S": 10,
+     "V": 790
+    },
+    "recall_of_detected": 0.9587,
+    "deferred": 0.1177,
+    "automated_wrong": 0
+   },
+   "beats": 2595,
+   "silent_errors": 2,
+   "unreadable_time": 0.0
+  },
+  "mitdb-201-202": {
+   "deferred": 0.4841,
+   "S": {
+    "detected": 53,
+    "missed_by_detector": 2,
+    "called": {
+     "N": 2,
+     "S": 45,
+     "V": 6
+    },
+    "recall_of_detected": 0.8491,
+    "deferred": 0.9057,
+    "automated_wrong": 0
+   },
+   "V": {
+    "detected": 20,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 1,
+     "S": 0,
+     "V": 19
+    },
+    "recall_of_detected": 0.95,
+    "deferred": 0.7,
+    "automated_wrong": 0
+   },
+   "beats": 2133,
+   "silent_errors": 11,
+   "unreadable_time": 0.0
+  },
+  "mitdb-210": {
+   "deferred": 0.461,
+   "S": {
+    "detected": 21,
+    "missed_by_detector": 1,
+    "called": {
+     "N": 2,
+     "S": 2,
+     "V": 17
+    },
+    "recall_of_detected": 0.0952,
+    "deferred": 1.0,
+    "automated_wrong": 0
+   },
+   "V": {
+    "detected": 202,
+    "missed_by_detector": 2,
+    "called": {
+     "N": 5,
+     "S": 1,
+     "V": 196
+    },
+    "recall_of_detected": 0.9703,
+    "deferred": 0.3564,
+    "automated_wrong": 0
+   },
+   "beats": 2643,
+   "silent_errors": 3,
+   "unreadable_time": 0.0
+  },
+  "mitdb-212": {
+   "deferred": 0.0737,
+   "beats": 2742,
+   "silent_errors": 0,
+   "unreadable_time": 0.0
+  },
+  "mitdb-213": {
+   "deferred": 0.0984,
+   "S": {
+    "detected": 28,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 3,
+     "S": 24,
+     "V": 1
+    },
+    "recall_of_detected": 0.8571,
+    "deferred": 0.9643,
+    "automated_wrong": 1
+   },
+   "V": {
+    "detected": 582,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 208,
+     "S": 0,
+     "V": 374
+    },
+    "recall_of_detected": 0.6426,
+    "deferred": 0.3557,
+    "automated_wrong": 94
+   },
+   "beats": 3243,
+   "silent_errors": 95,
+   "unreadable_time": 0.0
+  },
+  "mitdb-214": {
+   "deferred": 0.23,
+   "V": {
+    "detected": 254,
+    "missed_by_detector": 3,
+    "called": {
+     "N": 0,
+     "S": 9,
+     "V": 245
+    },
+    "recall_of_detected": 0.9646,
+    "deferred": 0.4291,
+    "automated_wrong": 0
+   },
+   "beats": 2255,
+   "silent_errors": 5,
+   "unreadable_time": 0.0
+  },
+  "mitdb-219": {
+   "deferred": 0.64,
+   "S": {
+    "detected": 7,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 1,
+     "S": 6,
+     "V": 0
+    },
+    "recall_of_detected": 0.8571,
+    "deferred": 1.0,
+    "automated_wrong": 0
+   },
+   "V": {
+    "detected": 65,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 7,
+     "V": 58
+    },
+    "recall_of_detected": 0.8923,
+    "deferred": 0.3385,
+    "automated_wrong": 0
+   },
+   "beats": 2150,
+   "silent_errors": 42,
+   "unreadable_time": 0.0
+  },
+  "mitdb-221": {
+   "deferred": 0.4789,
+   "V": {
+    "detected": 395,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 0,
+     "V": 395
+    },
+    "recall_of_detected": 1.0,
+    "deferred": 0.0076,
+    "automated_wrong": 0
+   },
+   "beats": 2422,
+   "silent_errors": 0,
+   "unreadable_time": 0.0
+  },
+  "mitdb-222": {
+   "deferred": 0.5173,
+   "S": {
+    "detected": 209,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 46,
+     "S": 156,
+     "V": 7
+    },
+    "recall_of_detected": 0.7464,
+    "deferred": 0.9952,
+    "automated_wrong": 1
+   },
+   "beats": 2478,
+   "silent_errors": 1,
+   "unreadable_time": 0.0188
+  },
+  "mitdb-228": {
+   "deferred": 0.3225,
+   "S": {
+    "detected": 3,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 3,
+     "V": 0
+    },
+    "recall_of_detected": 1.0,
+    "deferred": 1.0,
+    "automated_wrong": 0
+   },
+   "V": {
+    "detected": 362,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 1,
+     "V": 361
+    },
+    "recall_of_detected": 0.9972,
+    "deferred": 0.3619,
+    "automated_wrong": 0
+   },
+   "beats": 2048,
+   "silent_errors": 1,
+   "unreadable_time": 0.0
+  },
+  "mitdb-231": {
+   "deferred": 0.2406,
+   "S": {
+    "detected": 1,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 1,
+     "V": 0
+    },
+    "recall_of_detected": 1.0,
+    "deferred": 1.0,
+    "automated_wrong": 0
+   },
+   "V": {
+    "detected": 2,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 0,
+     "V": 2
+    },
+    "recall_of_detected": 1.0,
+    "deferred": 1.0,
+    "automated_wrong": 0
+   },
+   "beats": 1567,
+   "silent_errors": 1,
+   "unreadable_time": 0.0
+  },
+  "mitdb-232": {
+   "deferred": 0.3966,
+   "S": {
+    "detected": 1380,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 1095,
+     "S": 283,
+     "V": 2
+    },
+    "recall_of_detected": 0.2051,
+    "deferred": 0.487,
+    "automated_wrong": 708
+   },
+   "beats": 1777,
+   "silent_errors": 708,
+   "unreadable_time": 0.0006
+  },
+  "mitdb-233": {
+   "deferred": 0.0772,
+   "S": {
+    "detected": 7,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 7,
+     "V": 0
+    },
+    "recall_of_detected": 1.0,
+    "deferred": 1.0,
+    "automated_wrong": 0
+   },
+   "V": {
+    "detected": 839,
+    "missed_by_detector": 1,
+    "called": {
+     "N": 5,
+     "S": 0,
+     "V": 834
+    },
+    "recall_of_detected": 0.994,
+    "deferred": 0.0882,
+    "automated_wrong": 0
+   },
+   "beats": 3072,
+   "silent_errors": 1,
+   "unreadable_time": 0.0
+  },
+  "mitdb-234": {
+   "deferred": 0.0266,
+   "S": {
+    "detected": 50,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 4,
+     "S": 46,
+     "V": 0
+    },
+    "recall_of_detected": 0.92,
+    "deferred": 0.84,
+    "automated_wrong": 0
+   },
+   "V": {
+    "detected": 3,
+    "missed_by_detector": 0,
+    "called": {
+     "N": 0,
+     "S": 0,
+     "V": 3
+    },
+    "recall_of_detected": 1.0,
+    "deferred": 1.0,
+    "automated_wrong": 0
+   },
+   "beats": 2748,
+   "silent_errors": 0,
+   "unreadable_time": 0.0
+  }
+ }
+}
