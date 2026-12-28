@@ -227,8 +227,9 @@ Nothing is tuned after this run, whatever it shows.
 
 ## Locked test results: DS2
 
-Run once, on commit `ds2-freeze`, on 22 patients never used for any choice. Raw output:
-`reports/final_ds2.json`. Brackets are 95% patient-bootstrap intervals.
+Run once, on commit `ds2-freeze`, on 22 patients whose signals were never used for training or
+tuning. Their published beat counts were known from the plan review and informed the class choice
+(F merged into V, Q dropped). Raw output: `reports/final_ds2.json`. Brackets are 95% patient-bootstrap intervals.
 
 | Model | Macro-F1 | S found | S precision | V found | V precision | F called V |
 |---|---|---|---|---|---|---|
