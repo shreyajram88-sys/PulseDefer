@@ -225,6 +225,43 @@ if anything differs, and refuses to run twice. It reports, for all 22 patients:
 
 Nothing is tuned after this run, whatever it shows.
 
+## Locked test results: DS2
+
+Run once, on commit `ds2-freeze`, on 22 patients never used for any choice. Raw output:
+`reports/final_ds2.json`. Brackets are 95% patient-bootstrap intervals.
+
+| Model | Macro-F1 | S found | S precision | V found | V precision | F called V |
+|---|---|---|---|---|---|---|
+| **Network (in use)** | 0.723 (0.666-0.788) | 35% (23-86) | 22% (6-50) | 92% (80-99) | 96% (88-99) | 45% |
+| Baseline | 0.685 (0.624-0.780) | 18% (5-75) | 19% (6-40) | 88% (73-97) | 93% (80-98) | 33% |
+
+| Policy | Deferred | Silent errors | N | S | V |
+|---|---|---|---|---|---|
+| **In use** | 23.0% (15.5-30.9) | 1.77% (0.09-4.89) | 0.14% (0.02-0.36) | 38.9% (0.5-48.7) | 2.8% (0.1-8.7) |
+| Without the gate | 23.0% (15.4-30.9) | 1.78% (0.10-4.90) | 0.15% (0.02-0.37) | 38.9% (0.5-48.7) | 2.8% (0.1-8.7) |
+| Without the 120 bpm rule | 22.9% (15.4-30.7) | 1.77% (0.09-4.89) | 0.14% (0.02-0.36) | 38.9% (0.5-48.7) | 2.8% (0.1-8.7) |
+| No deferral | 0.0% (0.0-0.0) | 7.45% (2.99-13.35) | 5.01% (1.72-9.41) | 65.4% (14.0-76.6) | 7.8% (1.2-20.3) |
+
+**The safety claim did not hold for S beats.** 38.9% of S beats were silent errors, against 0.4% on
+validation. Overall silent errors were 1.77%, against 0.08%.
+
+- **Record 232 causes 708 of the 878 silent errors.** It holds 75% of DS2's S beats, mostly in long
+  runs at about 82 bpm. They look like the patient's normal rhythm, the network calls them N with
+  a median confidence of 0.999, and the 120 bpm rule cannot fire. This is the svdb-865 weakness
+  at a normal heart rate: S found in runs is 9%, against 82% elsewhere.
+- **Record 213 causes 95 more,** nearly all fusion (F) beats automated as N. Merging F into V made
+  these count as missed V beats.
+- Leaving out record 232, chosen after seeing the result and so not a headline, silent errors are
+  0.36% overall and 1.1% for S. The large S interval shows how much one patient decides.
+- **V beats held up:** 92% found at 96% precision, and no patient with 10 or more V beats was
+  below half.
+- The network's gain over the baseline is not settled (-0.027 to 0.088).
+- Deferral cut silent errors from 7.4% to 1.8%. **The gate and the 120 bpm rule changed almost
+  nothing here.** DS2 is mostly clean, so it does not test the gate.
+- The detector found 99.95% of beats. There were no false automated S or V alarms.
+
+Nothing was changed after this run. Any fix must be judged on data other than DS2.
+
 ## Laptop profile
 
 Measured: i7-14650HX (16 cores), 24 GB RAM, RTX 5060 Laptop 8 GB, 720 GB free, Windows 11.
