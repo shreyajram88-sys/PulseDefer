@@ -274,6 +274,48 @@ model and policy code is identical to `ds2-freeze`. The S-beat weakness found on
 - Supraventricular escape beats (`n`, 32 beats) count as N, like the other escape beats.
 - Before the run, only file checksums, lead names, lengths, label counts and label timing were checked.
 
+## External test results: INCART
+
+Run once, on commit `incart-freeze`: 75 recordings, 32 patients, other hospital and equipment. Raw
+output: `reports/final_incart.json`. Brackets are 95% patient-bootstrap intervals.
+
+| Model | Macro-F1 | S found | S precision | V found | V precision | F called V |
+|---|---|---|---|---|---|---|
+| **Network (in use)** | 0.799 (0.665-0.876) | 97% (88-98) | 34% (7-58) | 88% (78-96) | 93% (87-98) | 67% |
+| Baseline | 0.812 (0.647-0.903) | 85% (28-95) | 40% (3-69) | 87% (77-94) | 95% (90-98) | 45% |
+
+| Policy | Deferred | Silent errors | N | S | V |
+|---|---|---|---|---|---|
+| **In use** | 33.3% (25.3-41.6) | 0.36% (0.06-0.88) | 0.10% (0.02-0.25) | 0.6% (0.0-1.0) | 2.3% (0.1-7.3) |
+| Without the gate | 29.0% (21.9-36.6) | 0.40% (0.09-0.93) | 0.16% (0.04-0.33) | 0.6% (0.0-1.0) | 2.3% (0.1-7.3) |
+| Without the 120 bpm rule | 30.2% (23.3-37.6) | 0.37% (0.07-0.89) | 0.10% (0.02-0.25) | 0.6% (0.0-1.0) | 2.4% (0.2-7.4) |
+| No deferral | 0.0% (0.0-0.0) | 3.39% (1.97-5.12) | 2.30% (1.17-3.95) | 3.0% (1.8-12.0) | 11.8% (4.5-21.9) |
+
+- **Safety mostly held:** 0.36% silent errors, and 0.6% for S beats against 38.9% on DS2. INCART
+  has few long runs of S at a normal rate, so this does not show that the DS2 weakness is gone.
+- **It asks for help too often:** 33.3% deferred against a 20% target. The gate adds 4.3 points
+  and lowers silent errors only from 0.40% to 0.36%. It marks 36% to 41% of the time unreadable for
+  patients 2, 5 and 18.
+- **The network does not beat the baseline here:** macro-F1 0.799 against 0.812 (gain -0.068 to
+  0.058). It finds more S beats, 86% against 47% inside runs, but with more false S calls.
+- **Patient 27 causes 372 of the 626 silent errors:** 366 V beats automated as N. Only 31% of their V beats
+  were recognised. Patients 2 and 8 were also below half, but their V beats were mostly deferred.
+- **S precision is 34%.** Most false S calls (over 99% of those on N beats) go to a human.
+- The detector found 99.81% of beats; 90 V beats were missed, 61 of them in patient 10.
+
+### Both locked tests
+
+| | DS2 (22 patients) | INCART (32 patients) |
+|---|---|---|
+| Macro-F1, network / baseline | 0.723 / 0.685 | 0.799 / 0.812 |
+| Deferred | 23.0% | 33.3% |
+| Silent errors, deferral off / on | 7.45% / 1.77% | 3.39% / 0.36% |
+| S silent errors | 38.9% | 0.6% |
+| V silent errors | 2.8% | 2.3% |
+
+On both sets, deferral cut silent errors by a factor of 4 to 9, and what remained came mostly from
+one patient. The network's advantage over the baseline is not established on either.
+
 ## Laptop profile
 
 Measured: i7-14650HX (16 cores), 24 GB RAM, RTX 5060 Laptop 8 GB, 720 GB free, Windows 11.
@@ -300,7 +342,7 @@ Benchmark while plugged in; laptop power limits change latency results.
 | 2 Causal signal pipeline | 2-3 | `signal/{filters,rpeak,features,stream}.py` | Stream and batch match within 1e-6; R-peak sensitivity and precision above 99% on clean development records | Training on annotated peaks, serving detected ones |
 | 3 Baseline and model | 3-5 | `models/{baseline,resnet1d,train}.py`, `evaluation/metrics.py` | CNN beats baseline on validation macro-F1 over 3 seeds, or the reason is documented | Chasing results from beat-level splits |
 | 4 Conformal deferral | 5-6 | `conformal/{lac,hierarchical,policy}.py`, risk-coverage curves, softmax-threshold comparison | Synthetic coverage tests pass; about 90% per-class coverage over 100+ patient resplits | Coverage reached by deferring everything |
-| 5 Stress and final evaluation | 6-7 | `noise/nstdb.py`, `signal/quality.py`, `reports/final_eval.json` | Config frozen, DS2 and INCART run once, failures published | Tuning after seeing DS2 |
+| 5 Stress and final evaluation | 6-7 | `noise/nstdb.py`, `signal/quality.py`, `evaluation/final.py`, `reports/final_{ds2,incart}.json` | Config frozen, DS2 and INCART run once, failures published | Tuning after seeing DS2 |
 | 6 Serving and CI | 7-8 | `serving/{export,engine,api}.py`, Dockerfile, CI | PyTorch/ONNX logits within 1e-4; p95 R-peak-to-decision under 750 ms; one-hour soak test | Training/serving drift |
 | 7 UI and release | 9-10 | ECG strip, noise controls, decision badge, demo, model card, video | A stranger understands it in 30 seconds | Spending weeks on polish |
 
