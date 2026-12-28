@@ -6,7 +6,7 @@ from collections.abc import Iterable, Mapping
 CLASSES = ("N", "S", "V")
 
 _AAMI = {
-    **dict.fromkeys("NLRBej", "N"),
+    **dict.fromkeys("NLRBejn", "N"),  # escape beats (e, j, n) count as N
     **dict.fromkeys("AaJS", "S"),
     **dict.fromkeys("VE", "V"),
     "F": "F",

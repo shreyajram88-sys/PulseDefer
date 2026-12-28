@@ -1,0 +1,145 @@
+{
+ "source": "https://physionet.org/files/incartdb/1.0.0/files-patients-diagnoses.txt",
+ "lead": "II",
+ "patients": {
+  "incart-p01": [
+   "I01",
+   "I02"
+  ],
+  "incart-p02": [
+   "I03",
+   "I04",
+   "I05"
+  ],
+  "incart-p03": [
+   "I06",
+   "I07"
+  ],
+  "incart-p04": [
+   "I08"
+  ],
+  "incart-p05": [
+   "I09",
+   "I10",
+   "I11"
+  ],
+  "incart-p06": [
+   "I12",
+   "I13",
+   "I14"
+  ],
+  "incart-p07": [
+   "I15"
+  ],
+  "incart-p08": [
+   "I16",
+   "I17"
+  ],
+  "incart-p09": [
+   "I18",
+   "I19"
+  ],
+  "incart-p10": [
+   "I20",
+   "I21",
+   "I22"
+  ],
+  "incart-p11": [
+   "I23",
+   "I24"
+  ],
+  "incart-p12": [
+   "I25",
+   "I26"
+  ],
+  "incart-p13": [
+   "I27",
+   "I28"
+  ],
+  "incart-p14": [
+   "I29",
+   "I30",
+   "I31",
+   "I32"
+  ],
+  "incart-p15": [
+   "I33",
+   "I34"
+  ],
+  "incart-p16": [
+   "I35",
+   "I36",
+   "I37"
+  ],
+  "incart-p17": [
+   "I38",
+   "I39"
+  ],
+  "incart-p18": [
+   "I40",
+   "I41"
+  ],
+  "incart-p19": [
+   "I42",
+   "I43"
+  ],
+  "incart-p20": [
+   "I44",
+   "I45",
+   "I46"
+  ],
+  "incart-p21": [
+   "I47",
+   "I48"
+  ],
+  "incart-p22": [
+   "I49",
+   "I50"
+  ],
+  "incart-p23": [
+   "I51",
+   "I52",
+   "I53"
+  ],
+  "incart-p24": [
+   "I54",
+   "I55",
+   "I56"
+  ],
+  "incart-p25": [
+   "I57",
+   "I58"
+  ],
+  "incart-p26": [
+   "I59",
+   "I60",
+   "I61"
+  ],
+  "incart-p27": [
+   "I62",
+   "I63",
+   "I64"
+  ],
+  "incart-p28": [
+   "I65",
+   "I66",
+   "I67"
+  ],
+  "incart-p29": [
+   "I68",
+   "I69"
+  ],
+  "incart-p30": [
+   "I70",
+   "I71"
+  ],
+  "incart-p31": [
+   "I72",
+   "I73"
+  ],
+  "incart-p32": [
+   "I74",
+   "I75"
+  ]
+ }
+}

@@ -8,7 +8,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-DATASETS = ("mitdb", "svdb")
+DATASETS = ("mitdb", "svdb", "incartdb")
 # The rest of NSTDB is ready-made noisy ECG that PulseDefer does not use.
 NOISE_FILES = tuple(f"{kind}.{ext}" for kind in ("bw", "em", "ma") for ext in ("hea", "dat"))
 
@@ -32,21 +32,35 @@ def verify(directory: Path, only: tuple[str, ...] | None = None) -> None:
             raise ValueError(f"checksum failed: {path}")
 
 
+def unpack(archive: Path, target: Path) -> None:
+    """Extract and verify a dataset. Some archives have a top-level folder, others do not."""
+    with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+        out = Path(tmp) / "out"
+        with zipfile.ZipFile(archive) as z:
+            z.extractall(out)
+        (sums,) = out.rglob("SHA256SUMS.txt")
+        verify(sums.parent)
+        sums.parent.rename(target)
+
+
 def fetch(name: str) -> Path:
-    """Return a verified dataset directory, downloading it if absent."""
+    """Return a verified dataset directory, downloading it if absent.
+
+    The archive is deleted only after it unpacks and verifies, so a failure costs no download.
+    """
     target = dataset_dir(name)
     if not target.exists():
         target.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
-            archive = Path(tmp) / "data.zip"
+        archive = data_root() / "zips" / f"{name}.zip"
+        archive.parent.mkdir(exist_ok=True)
+        if not archive.exists():
+            partial = archive.with_suffix(".part")
             url = f"https://physionet.org/content/{name}/get-zip/1.0.0/"
-            with urllib.request.urlopen(url, timeout=60) as src, archive.open("wb") as dst:
+            with urllib.request.urlopen(url, timeout=60) as src, partial.open("wb") as dst:
                 shutil.copyfileobj(src, dst)
-            with zipfile.ZipFile(archive) as z:
-                z.extractall(Path(tmp) / "out")
-            (extracted,) = (Path(tmp) / "out").iterdir()
-            verify(extracted)
-            extracted.rename(target)
+            partial.replace(archive)
+        unpack(archive, target)
+        archive.unlink()
     verify(target)
     return target
 

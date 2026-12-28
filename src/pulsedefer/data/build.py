@@ -22,7 +22,7 @@ REPO = Path(__file__).parents[3]
 SIZES = {"train": 60, "val": 9, "calib": 30}
 SEED = 0
 # SVDB headers do not say which lead ECG1 is.
-LEADS = {"mitdb": "MLII", "svdb": "ECG1"}
+LEADS = {"mitdb": "MLII", "svdb": "ECG1", "incartdb": "II"}
 
 
 def symbol_counts(source: str, name: str) -> Counter[str]:

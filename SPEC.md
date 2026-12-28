@@ -263,6 +263,17 @@ validation. Overall silent errors were 1.77%, against 0.08%.
 
 Nothing was changed after this run. Any fix must be judged on data other than DS2.
 
+## External test protocol: INCART
+
+Written before INCART was run (tag `incart-freeze`). 75 recordings from 32 patients, lead II,
+resampled from 257 Hz. Same settings, models and report as DS2; the script checks that the signal,
+model and policy code is identical to `ds2-freeze`. The S-beat weakness found on DS2 is not fixed.
+
+- Each recording runs as its own stream. Recordings of one person are joined before intervals
+  are computed.
+- Supraventricular escape beats (`n`, 32 beats) count as N, like the other escape beats.
+- Before the run, only file checksums, lead names, lengths, label counts and label timing were checked.
+
 ## Laptop profile
 
 Measured: i7-14650HX (16 cores), 24 GB RAM, RTX 5060 Laptop 8 GB, 720 GB free, Windows 11.
