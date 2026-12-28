@@ -7,10 +7,18 @@ name = "pulsedefer"
 version = "0.1.0"
 description = "Streaming ECG beat classifier that defers uncertain beats"
 requires-python = ">=3.11"
-dependencies = ["numpy", "torch>=2.14", "wfdb>=7"]
+dependencies = ["numpy>=2.2", "scipy>=1.15"]
+
+[project.optional-dependencies]
+serve = ["fastapi>=0.170", "onnxruntime>=1.32", "uvicorn>=0.58", "websockets>=17"]
+research = ["matplotlib", "onnx>=1.24", "onnxscript>=0.7", "scikit-learn", "torch>=2.14", "wfdb>=7"]
+dev = ["httpx", "pytest", "ruff==0.17.8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"pulsedefer.serving" = ["*.onnx"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

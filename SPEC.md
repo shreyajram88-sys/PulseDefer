@@ -18,7 +18,7 @@ Research demo, not a medical device. This replaces the original PDF blueprint.
 | Unreadable signal | Signal-quality gate (`signal/quality.py`): one verdict per second from the last 10 s; beats in unreadable signal are always deferred |
 | Noise | Real NSTDB `bw`, `ma`, `em`, injected before filtering; separate time segments for training and testing |
 | Headline metric | Silent error rate: share of all beats automated and wrong, against SNR |
-| Explainability | Plain CAM as a second ONNX output, optional UI toggle |
+| Explainability | Each deferred beat carries its reasons. The planned CAM was dropped (Phase 6) |
 
 PulseDefer makes no formal coverage guarantee. Error and deferral rates are measured.
 
@@ -317,6 +317,63 @@ output: `reports/final_incart.json`. Brackets are 95% patient-bootstrap interval
 On both sets, deferral cut silent errors by a factor of 4 to 9, and what remained came mostly from
 one patient. The network's advantage over the baseline is not established on either.
 
+## Phase 6 live service
+
+`python -m pulsedefer.serving.api` accepts raw 360 Hz single-lead ECG over a WebSocket and returns
+one event per beat: automated, or deferred with the reasons. It also reports when the signal becomes
+unreadable, even if no beat is found, because noise can hide beats.
+
+- **Same system as the locked tests.** The signal, network and policy code is unchanged since
+  `ds2-freeze`. A test compares the service's settings and model fingerprints with `frozen.json`.
+- **Model file:** the three networks are exported as one 4.2 MB ONNX file that runs without PyTorch.
+  Debug data written by the exporter is removed, because it held local folder names.
+- **Starting up:** beats in the first 3 seconds go to a human and do not reach the network. The
+  locked tests did not score those seconds.
+- **Limits:** 360 Hz input only, one patient per connection, at most 8 connections, 10 seconds per
+  message, and no login. It listens only on the local machine unless told otherwise.
+- **Dropped:** the class activation map. The network combines shape with timing and memory after
+  pooling, so a plain map would not show why it decided.
+
+### Compared with the offline evaluation (9 validation patients)
+
+| Check | Result |
+|---|---|
+| Largest logit difference, PyTorch against ONNX, same beats | 0.000008 (limit 0.0001) |
+| Beats found | 22,791 in both |
+| Automate or defer decisions that differ | 10 |
+| Deferred, live / offline | 23.31% / 23.30% |
+| Silent errors, live / offline | 0.08% / 0.08% |
+| R peak to decision, 95th percentile | 596 ms (limit 750 ms) |
+| Work per 100 ms of signal, median / 99th percentile | 0.36 / 2.06 ms |
+
+The 10 different decisions come from 9 beats that the annotators could not classify. The offline
+evaluation drops them, but a live service cannot know to. When the service was made to skip them too,
+every decision matched. The locked tests dropped such beats in the same way.
+
+The exported file was compared on the same processor. Offline results come from the graphics card,
+which adds probability differences of about 0.0002.
+
+### One-hour soak test
+
+Real-time streams from 8 validation patients at once over real connections for 60 minutes. Shorter
+recordings were repeated. Client and server ran on the same laptop, so network delay is not included.
+
+| Check | Result |
+|---|---|
+| Beats answered | 38,637 |
+| Connections matching a direct replay exactly | 8 of 8 |
+| Server errors / sessions left open | 0 / 0 |
+| R peak to decision, median / 95th / 99th percentile / longest | 560 / 605 / 613 / 2370 ms |
+| Server memory after warm-up / at the end | 159.5 / 159.0 MB |
+
+The longest delays are start-up beats, which wait for the detector to finish its first 3 seconds.
+
+### Automatic checks
+
+On every push, GitHub runs the style checks and every test that needs no recordings, then builds the
+container, starts it and streams a made-up signal through it. Tests on real recordings are skipped
+there and run only on the development laptop.
+
 ## Laptop profile
 
 Measured: i7-14650HX (16 cores), 24 GB RAM, RTX 5060 Laptop 8 GB, 720 GB free, Windows 11.
@@ -344,8 +401,8 @@ Benchmark while plugged in; laptop power limits change latency results.
 | 3 Baseline and model | 3-5 | `models/{baseline,resnet1d,train}.py`, `evaluation/metrics.py` | CNN beats baseline on validation macro-F1 over 3 seeds, or the reason is documented | Chasing results from beat-level splits |
 | 4 Conformal deferral | 5-6 | `conformal/{lac,hierarchical,policy}.py`, risk-coverage curves, softmax-threshold comparison | Synthetic coverage tests pass; about 90% per-class coverage over 100+ patient resplits | Coverage reached by deferring everything |
 | 5 Stress and final evaluation | 6-7 | `noise/nstdb.py`, `signal/quality.py`, `evaluation/final.py`, `reports/final_{ds2,incart}.json` | Config frozen, DS2 and INCART run once, failures published | Tuning after seeing DS2 |
-| 6 Serving and CI | 7-8 | `serving/{export,engine,api}.py`, Dockerfile, CI | PyTorch/ONNX logits within 1e-4; p95 R-peak-to-decision under 750 ms; one-hour soak test | Training/serving drift |
+| 6 Serving and CI | 7-8 | `serving/{export,engine,api}.py`, `evaluation/serving.py`, Dockerfile, CI | PyTorch/ONNX logits within 1e-4; p95 R-peak-to-decision under 750 ms; one-hour soak test | Training/serving drift |
 | 7 UI and release | 9-10 | ECG strip, noise controls, decision badge, demo, model card, video | A stranger understands it in 30 seconds | Spending weeks on polish |
 
-If time runs short, cut CAM first, then UI features. Never cut Phases 4 or 5.
+If time runs short, cut UI features first. Never cut Phases 4 or 5.
 CI gates use validation data only, never DS2 or INCART.
