@@ -1,0 +1,79 @@
+{
+ "config": "both_sqrt",
+ "result": {
+  "macro_f1": 0.6068,
+  "macro_f1_ci": [
+   0.5515,
+   0.7263
+  ],
+  "classes": {
+   "N": {
+    "beats": 19410,
+    "patients": 9,
+    "sensitivity": 0.9857,
+    "sensitivity_ci": [
+     0.9698,
+     0.9972
+    ],
+    "precision": 0.9051,
+    "precision_ci": [
+     0.7463,
+     0.995
+    ],
+    "f1": 0.9437,
+    "f1_ci": [
+     0.8473,
+     0.9945
+    ],
+    "patient_mean_sensitivity": 0.9854,
+    "pr_auc": 0.976
+   },
+   "S": {
+    "beats": 2425,
+    "patients": 9,
+    "sensitivity": 0.1518,
+    "sensitivity_ci": [
+     0.0439,
+     0.6515
+    ],
+    "precision": 0.4804,
+    "precision_ci": [
+     0.3189,
+     0.8196
+    ],
+    "f1": 0.2306,
+    "f1_ci": [
+     0.0826,
+     0.6328
+    ],
+    "patient_mean_sensitivity": 0.4496,
+    "pr_auc": 0.3863
+   },
+   "V": {
+    "beats": 894,
+    "patients": 7,
+    "sensitivity": 0.6432,
+    "sensitivity_ci": [
+     0.4747,
+     0.8833
+    ],
+    "precision": 0.649,
+    "precision_ci": [
+     0.2737,
+     0.788
+    ],
+    "f1": 0.6461,
+    "f1_ci": [
+     0.3722,
+     0.7612
+    ],
+    "patient_mean_sensitivity": 0.6009,
+    "pr_auc": 0.7246
+   }
+  },
+  "fusion": {
+   "beats": 2,
+   "called_v": 0.0
+  }
+ }
+}

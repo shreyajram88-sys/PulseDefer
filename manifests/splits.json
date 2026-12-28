@@ -1,0 +1,606 @@
+{
+ "seed": 0,
+ "svdb_subjects": "assumed one per record; the database publishes no subject IDs",
+ "splits": {
+  "train": [
+   {
+    "source": "mitdb",
+    "record": "109",
+    "subject": "mitdb-109",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "112",
+    "subject": "mitdb-112",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "115",
+    "subject": "mitdb-115",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "116",
+    "subject": "mitdb-116",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "119",
+    "subject": "mitdb-119",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "124",
+    "subject": "mitdb-124",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "203",
+    "subject": "mitdb-203",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "205",
+    "subject": "mitdb-205",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "208",
+    "subject": "mitdb-208",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "209",
+    "subject": "mitdb-209",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "215",
+    "subject": "mitdb-215",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "223",
+    "subject": "mitdb-223",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "230",
+    "subject": "mitdb-230",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "800",
+    "subject": "svdb-800",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "802",
+    "subject": "svdb-802",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "805",
+    "subject": "svdb-805",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "809",
+    "subject": "svdb-809",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "810",
+    "subject": "svdb-810",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "812",
+    "subject": "svdb-812",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "820",
+    "subject": "svdb-820",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "822",
+    "subject": "svdb-822",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "823",
+    "subject": "svdb-823",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "827",
+    "subject": "svdb-827",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "828",
+    "subject": "svdb-828",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "829",
+    "subject": "svdb-829",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "841",
+    "subject": "svdb-841",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "842",
+    "subject": "svdb-842",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "845",
+    "subject": "svdb-845",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "846",
+    "subject": "svdb-846",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "847",
+    "subject": "svdb-847",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "848",
+    "subject": "svdb-848",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "850",
+    "subject": "svdb-850",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "851",
+    "subject": "svdb-851",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "852",
+    "subject": "svdb-852",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "853",
+    "subject": "svdb-853",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "854",
+    "subject": "svdb-854",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "855",
+    "subject": "svdb-855",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "856",
+    "subject": "svdb-856",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "859",
+    "subject": "svdb-859",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "860",
+    "subject": "svdb-860",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "861",
+    "subject": "svdb-861",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "864",
+    "subject": "svdb-864",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "867",
+    "subject": "svdb-867",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "868",
+    "subject": "svdb-868",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "869",
+    "subject": "svdb-869",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "870",
+    "subject": "svdb-870",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "871",
+    "subject": "svdb-871",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "873",
+    "subject": "svdb-873",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "875",
+    "subject": "svdb-875",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "876",
+    "subject": "svdb-876",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "878",
+    "subject": "svdb-878",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "879",
+    "subject": "svdb-879",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "881",
+    "subject": "svdb-881",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "883",
+    "subject": "svdb-883",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "884",
+    "subject": "svdb-884",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "888",
+    "subject": "svdb-888",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "890",
+    "subject": "svdb-890",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "891",
+    "subject": "svdb-891",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "893",
+    "subject": "svdb-893",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "894",
+    "subject": "svdb-894",
+    "channel": 0
+   }
+  ],
+  "val": [
+   {
+    "source": "mitdb",
+    "record": "101",
+    "subject": "mitdb-101",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "118",
+    "subject": "mitdb-118",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "806",
+    "subject": "svdb-806",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "807",
+    "subject": "svdb-807",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "858",
+    "subject": "svdb-858",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "862",
+    "subject": "svdb-862",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "865",
+    "subject": "svdb-865",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "866",
+    "subject": "svdb-866",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "880",
+    "subject": "svdb-880",
+    "channel": 0
+   }
+  ],
+  "calib": [
+   {
+    "source": "mitdb",
+    "record": "106",
+    "subject": "mitdb-106",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "108",
+    "subject": "mitdb-108",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "114",
+    "subject": "mitdb-114",
+    "channel": 1
+   },
+   {
+    "source": "mitdb",
+    "record": "122",
+    "subject": "mitdb-122",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "207",
+    "subject": "mitdb-207",
+    "channel": 0
+   },
+   {
+    "source": "mitdb",
+    "record": "220",
+    "subject": "mitdb-220",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "801",
+    "subject": "svdb-801",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "803",
+    "subject": "svdb-803",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "804",
+    "subject": "svdb-804",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "808",
+    "subject": "svdb-808",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "811",
+    "subject": "svdb-811",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "821",
+    "subject": "svdb-821",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "824",
+    "subject": "svdb-824",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "825",
+    "subject": "svdb-825",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "826",
+    "subject": "svdb-826",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "840",
+    "subject": "svdb-840",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "843",
+    "subject": "svdb-843",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "844",
+    "subject": "svdb-844",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "849",
+    "subject": "svdb-849",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "857",
+    "subject": "svdb-857",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "863",
+    "subject": "svdb-863",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "872",
+    "subject": "svdb-872",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "874",
+    "subject": "svdb-874",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "877",
+    "subject": "svdb-877",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "882",
+    "subject": "svdb-882",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "885",
+    "subject": "svdb-885",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "886",
+    "subject": "svdb-886",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "887",
+    "subject": "svdb-887",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "889",
+    "subject": "svdb-889",
+    "channel": 0
+   },
+   {
+    "source": "svdb",
+    "record": "892",
+    "subject": "svdb-892",
+    "channel": 0
+   }
+  ]
+ }
+}

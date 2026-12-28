@@ -1,0 +1,23 @@
+{
+ "policy": {
+  "min_confidence": 0.99167,
+  "fast_bpm": 120.0,
+  "fast_run_beats": 8
+ },
+ "quality_gate": {
+  "seconds": 10,
+  "quiet_quantile": 0.4,
+  "max_fuzz": 0.8457,
+  "min_contrast": 16.1384
+ },
+ "detector": {
+  "threshold": 0.08,
+  "t_slope": 0.35
+ },
+ "models_sha256": {
+  "net_memory_typical_s0.pt": "8215d4b007a88f039a823401f74cebb80bf177e22984800824148ce435964d8f",
+  "net_memory_typical_s1.pt": "7e830b388a2ad970a2d90373899f75f9f678402f4a50154d258a554ae9fcc6e1",
+  "net_memory_typical_s2.pt": "bb46b32f0c0278a82cb017f03403605ffdd520d2045fa5b953f5edc149d41c47",
+  "baseline.joblib": "992d53262804400045448dfa71a9f70cd640f27f000aa16cbcc716d2085f7f6e"
+ }
+}
