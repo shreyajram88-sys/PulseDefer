@@ -291,8 +291,9 @@ output: `reports/final_incart.json`. Brackets are 95% patient-bootstrap interval
 | Without the 120 bpm rule | 30.2% (23.3-37.6) | 0.37% (0.07-0.89) | 0.10% (0.02-0.25) | 0.6% (0.0-1.0) | 2.4% (0.2-7.4) |
 | No deferral | 0.0% (0.0-0.0) | 3.39% (1.97-5.12) | 2.30% (1.17-3.95) | 3.0% (1.8-12.0) | 11.8% (4.5-21.9) |
 
-- **Safety mostly held:** 0.36% silent errors, and 0.6% for S beats against 38.9% on DS2. INCART
-  has few long runs of S at a normal rate, so this does not show that the DS2 weakness is gone.
+- **Safety mostly held:** 0.36% silent errors, and 0.6% for S beats against 38.9% on DS2. Only
+  24 INCART S beats fall in runs of 10 or more (474 on DS2, 424 of them under 100 bpm), so INCART
+  hardly tests the DS2 weakness and does not show that it is gone.
 - **It asks for help too often:** 33.3% deferred against a 20% target. The gate adds 4.3 points
   and lowers silent errors only from 0.40% to 0.36%. It marks 36% to 41% of the time unreadable for
   patients 2, 5 and 18.
