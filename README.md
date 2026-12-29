@@ -12,15 +12,21 @@ captions, and the voice is AI-generated.
 
 ## Try it
 
-Needs Python 3.11 or newer.
+There is no public website yet, so the demo runs on your own computer. To see it without installing
+anything, [watch the video](docs/demo.mp4).
+
+From the project folder, with Python 3.11 or newer:
 
 ```
 pip install ".[serve]"
 python -m pulsedefer.serving.api
 ```
 
-Open http://127.0.0.1:8000. Choose a patient, watch it decide, and add noise while it runs.
-Or use Docker:
+Keep that window open and go to `http://127.0.0.1:8000` in your browser. The address means "this
+computer", so it only works while PulseDefer is running. Choose a patient, watch it decide, and add
+noise while it runs.
+
+Or use Docker, then open the same address:
 
 ```
 docker build -t pulsedefer .
