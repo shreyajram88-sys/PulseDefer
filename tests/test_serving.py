@@ -221,3 +221,61 @@ def test_sessions_are_separate_limited_and_released(client, monkeypatch):
 def test_health_names_the_model(client, network):
     body = client.get("/health").json()
     assert body["status"] == "ok" and body["model_sha256"] == network.sha256
+
+
+CLIPS = MODEL.with_name("static") / "clips"
+
+
+def clip(name):
+    manifest = json.loads((CLIPS / "clips.json").read_text(encoding="utf-8"))
+    steps = np.frombuffer((CLIPS / f"{name}.bin").read_bytes(), "<i2")
+    return steps * manifest["millivolts_per_step"], manifest["clips"].get(name)
+
+
+def test_demo_page_and_all_its_files_are_served(client):
+    page = client.get("/")
+    assert page.status_code == 200 and "Not a medical device" in page.text
+    for path in ("demo.js", "demo.css", "clips/clips.json"):
+        assert client.get(f"/{path}").status_code == 200
+    names = [*json.loads((CLIPS / "clips.json").read_text())["clips"], *NOISE]
+    assert {p.stem for p in CLIPS.glob("*.bin")} == set(names)
+    for name in names:
+        assert len(client.get(f"/clips/{name}.bin").content) == 2 * 90 * FS
+
+
+NOISE = ("noise_bw", "noise_ma", "noise_em")
+
+
+def test_demo_clips_carry_labels_and_noise_levels():
+    for name in json.loads((CLIPS / "clips.json").read_text())["clips"]:
+        x, info = clip(name)
+        assert len(info["labels"]) == len(info["beats"]) and set(info["labels"]) <= set("NSV")
+        assert 0 <= min(info["beats"]) and max(info["beats"]) < len(x)
+        assert all(gain > 0 for gain in info["noise_gain"].values())
+
+
+def test_demo_descriptions_are_true_for_validation_clips(network):
+    """The known failure comes from a locked test, so it is never used as a check."""
+    steady = beats(run(network, clip("steady")[0]))
+    assert np.mean([e["automated"] for e in steady]) > 0.9
+    assert {e["suggestion"] for e in steady if e["automated"]} == {"N"}
+    fast = beats(run(network, clip("fast")[0]))
+    assert len(fast) > 200 and not any(e["automated"] for e in fast)
+    mixed = [e for e in beats(run(network, clip("ventricular")[0])) if e["suggestion"] == "V"]
+    assert {e["automated"] for e in mixed} == {True, False}
+
+
+@pytest.mark.parametrize("file", ["README.md", "src/pulsedefer/serving/static/index.html"])
+def test_published_numbers_match_the_locked_reports(file):
+    text = (MANIFESTS.parent / file).read_text(encoding="utf-8")
+    for split in ("ds2", "incart"):
+        path = MANIFESTS.parent / "reports" / f"final_{split}.json"
+        policy_result = json.loads(path.read_text(encoding="utf-8"))["policy"]
+        used = policy_result["in_use"]
+        for value, digits in (
+            (policy_result["no_deferral"]["silent_all"], 2),
+            (used["silent_all"], 2),
+            (used["deferred"], 1),
+            (used["silent_S"], 1),
+        ):
+            assert f"{100 * value['value']:.{digits}f}%" in text

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulseDefer live demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="demo.css">
+<script src="demo.js" type="module"></script>
+</head>
+<body>
+<header>
+  <h1>PulseDefer</h1>
+  <p class="lead">Watches a heartbeat signal, labels the beats it is sure about, and asks a human about the rest.</p>
+  <p class="note">Research demo with real public recordings. Not a medical device.</p>
+</header>
+<main>
+  <section aria-labelledby="pick">
+    <h2 id="pick">1. Choose a patient</h2>
+    <div id="cases" class="cases"></div>
+  </section>
+
+  <section aria-labelledby="live">
+    <div class="live-head">
+      <h2 id="live">2. Watch it decide</h2>
+      <button id="play" type="button">Start</button>
+    </div>
+    <div id="badge" class="badge">
+      <span id="badge-mark" class="mark" aria-hidden="true"></span>
+      <div><strong id="badge-title">Ready</strong><span id="badge-text">Press Start. The first 3 seconds always go to a human.</span></div>
+    </div>
+    <p id="signal" class="signal" role="status"></p>
+    <figure>
+      <canvas id="strip" role="img" aria-label="Live heart signal with a marker above each beat. The table below lists the same beats."></canvas>
+      <figcaption>
+        <span><i class="key auto">N</i>Labelled by PulseDefer</span>
+        <span><i class="key human">?</i>Sent to a human</span>
+        <span><i class="key wrong">✕</i>Wrong with no warning</span>
+        <span><i class="key shade"></i>Unreadable signal</span>
+      </figcaption>
+    </figure>
+    <dl class="counts">
+      <div><dt>Labelled</dt><dd id="n-auto">0</dd></div>
+      <div><dt>Sent to a human</dt><dd id="n-human">0</dd></div>
+      <div class="bad"><dt>Wrong with no warning</dt><dd id="n-wrong">0</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="noise-title">
+    <h2 id="noise-title">3. Add noise while it runs</h2>
+    <div class="noise">
+      <label>Type
+        <select id="kind">
+          <option value="">None</option>
+          <option value="ma">Muscle tension</option>
+          <option value="em">Moving electrode</option>
+          <option value="bw">Slow drift</option>
+        </select>
+      </label>
+      <label>Amount
+        <input id="level" type="range" min="0" max="4" step="1" value="3" disabled>
+      </label>
+      <output id="level-text" for="level">No noise</output>
+    </div>
+  </section>
+
+  <section aria-label="Details">
+    <p class="note">"Wrong with no warning" is checked against labels from heart experts, which PulseDefer never sees. It includes beats it missed while calling the signal readable.</p>
+    <details>
+      <summary>Latest beats as a table</summary>
+      <table>
+        <thead><tr><th>Time</th><th>Decision</th><th>Why</th><th>Expert label</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </details>
+  </section>
+
+  <section aria-labelledby="results">
+    <h2 id="results">How well does it work?</h2>
+    <p>The examples above are hand-picked. These are the results on patients it had never seen, each tested once.</p>
+    <table>
+      <thead><tr><th></th><th>DS2, 22 patients</th><th>INCART, 32 patients</th></tr></thead>
+      <tbody>
+        <tr><th>Wrong with no warning, if it never asked</th><td>7.45%</td><td>3.39%</td></tr>
+        <tr><th>Wrong with no warning, as used</th><td>1.77%</td><td>0.36%</td></tr>
+        <tr><th>Sent to a human</th><td>23.0%</td><td>33.3%</td></tr>
+        <tr><th>S beats wrong with no warning</th><td>38.9%</td><td>0.6%</td></tr>
+      </tbody>
+    </table>
+    <p>Its biggest weakness is a long run of S beats at a normal heart rate. The "Known failure" example shows it.</p>
+  </section>
+
+  <section aria-labelledby="words">
+    <h2 id="words">What the letters mean</h2>
+    <ul>
+      <li><b>N</b>: an ordinary beat.</li>
+      <li><b>S</b>: an early or fast beat that starts in the upper part of the heart.</li>
+      <li><b>V</b>: a beat that starts in the lower part of the heart. It can be more serious.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>Contains information from the
+    <a href="https://physionet.org/content/mitdb/1.0.0/">MIT-BIH Arrhythmia Database</a>, the
+    <a href="https://physionet.org/content/svdb/1.0.0/">MIT-BIH Supraventricular Arrhythmia Database</a> and the
+    <a href="https://physionet.org/content/nstdb/1.0.0/">MIT-BIH Noise Stress Test Database</a>, which are made available under the
+    <a href="https://opendatacommons.org/licenses/by/1-0/">ODC Attribution License</a>. Clips were shortened and resampled.</p>
+</footer>
+</body>
+</html>

@@ -374,6 +374,24 @@ On every push, GitHub runs the style checks and every test that needs no recordi
 container, starts it and streams a made-up signal through it. Tests on real recordings are skipped
 there and run only on the development laptop.
 
+## Phase 7 demo page
+
+The service also serves one page, with no extra packages, that plays a stored recording into
+`/stream` in real time and draws each decision. The page holds the expert labels and marks silent
+errors; the service never receives them.
+
+- **Clips:** four 90-second examples, chosen by hand, so they illustrate behaviour and do not measure
+  it. Three come from validation patients. The fourth, record 232 from DS2, shows the known failure
+  and was added after the locked test. No automatic check judges the system on it.
+- **Noise:** the NSTDB test halves, mixed in the page with the same gain formula as the stress test.
+- **Known mistake on show:** the very fast clip is clean, but the quality gate calls it unreadable.
+- **Checked in a browser:** the failure clip gave 77 automated, 13 deferred and 61 silent errors, the
+  same as running the engine directly.
+- **Published numbers:** a test compares the README and the page with the locked reports.
+
+The README video (`docs/demo.mp4`) is a real-time recording of this page running against the live
+service. The narration is an AI voice (Kokoro, Apache 2.0) made offline, and the video says so.
+
 ## Laptop profile
 
 Measured: i7-14650HX (16 cores), 24 GB RAM, RTX 5060 Laptop 8 GB, 720 GB free, Windows 11.
@@ -402,7 +420,7 @@ Benchmark while plugged in; laptop power limits change latency results.
 | 4 Conformal deferral | 5-6 | `conformal/{lac,hierarchical,policy}.py`, risk-coverage curves, softmax-threshold comparison | Synthetic coverage tests pass; about 90% per-class coverage over 100+ patient resplits | Coverage reached by deferring everything |
 | 5 Stress and final evaluation | 6-7 | `noise/nstdb.py`, `signal/quality.py`, `evaluation/final.py`, `reports/final_{ds2,incart}.json` | Config frozen, DS2 and INCART run once, failures published | Tuning after seeing DS2 |
 | 6 Serving and CI | 7-8 | `serving/{export,engine,api}.py`, `evaluation/serving.py`, Dockerfile, CI | PyTorch/ONNX logits within 1e-4; p95 R-peak-to-decision under 750 ms; one-hour soak test | Training/serving drift |
-| 7 UI and release | 9-10 | ECG strip, noise controls, decision badge, demo, model card, video | A stranger understands it in 30 seconds | Spending weeks on polish |
+| 7 UI and release | 9-10 | `serving/static/`, `evaluation/demo.py`, `README.md`, `MODEL_CARD.md`, public demo, video | A stranger understands it in 30 seconds | Spending weeks on polish |
 
 If time runs short, cut UI features first. Never cut Phases 4 or 5.
 CI gates use validation data only, never DS2 or INCART.

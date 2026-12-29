@@ -42,6 +42,8 @@ jobs:
         run: |
           docker run -d --name pulsedefer -p 127.0.0.1:8000:8000 pulsedefer
           for i in $(seq 30); do curl -fs http://127.0.0.1:8000/health && break; sleep 1; done
+          curl -fs http://127.0.0.1:8000/ | grep -q "Not a medical device"
+          curl -fso /dev/null http://127.0.0.1:8000/clips/steady.bin
           docker cp tests/smoke.py pulsedefer:/tmp/smoke.py
           docker exec pulsedefer python /tmp/smoke.py
       - if: failure()

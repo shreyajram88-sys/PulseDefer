@@ -1,7 +1,8 @@
 """Live WebSocket service. Start it with `python -m pulsedefer.serving.api`.
 
-Connect to /stream and send binary messages of raw single-lead ECG: 360 Hz, millivolts,
-little-endian 32-bit floats. The service answers with JSON events:
+Open the address in a browser for the demo page. To use the service directly, connect to
+/stream and send binary messages of raw single-lead ECG: 360 Hz, millivolts, little-endian
+32-bit floats. The service answers with JSON events:
 
     hello    once, with the expected format and the model fingerprint
     quality  whenever the signal becomes readable or unreadable
@@ -17,9 +18,11 @@ import logging
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import numpy as np
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.staticfiles import StaticFiles
 
 from pulsedefer.conformal import policy
 from pulsedefer.signal.filters import FS
@@ -111,6 +114,10 @@ async def stream(ws: WebSocket) -> None:
         await ws.close(1011)
     finally:
         app.state.sessions -= 1
+
+
+# Last, so that it does not hide the routes above.
+app.mount("/", StaticFiles(directory=Path(__file__).with_name("static"), html=True))
 
 
 def main() -> None:

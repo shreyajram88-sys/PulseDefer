@@ -18,7 +18,7 @@ dev = ["httpx", "pytest", "ruff==0.17.8"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-"pulsedefer.serving" = ["*.onnx"]
+"pulsedefer.serving" = ["*.onnx", "static/*", "static/clips/*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
